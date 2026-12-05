@@ -1,0 +1,613 @@
+Network,Method,Removed nodes (%),Largest component (%)
+OpenFlights,Random,0.0,100.0
+OpenFlights,Targeted,0.0,100.0
+OpenFlights,Random,1.0,98.49
+OpenFlights,Random,2.0,97.03
+OpenFlights,Random,3.0,95.67
+OpenFlights,Random,4.0,94.55
+OpenFlights,Random,4.99,93.34
+OpenFlights,Random,5.99,92.34
+OpenFlights,Random,6.99,90.59
+OpenFlights,Random,7.99,89.1
+OpenFlights,Random,8.99,87.83
+OpenFlights,Random,9.99,86.77
+OpenFlights,Random,10.99,85.14
+OpenFlights,Random,11.99,83.5
+OpenFlights,Random,12.98,82.42
+OpenFlights,Random,13.98,81.11
+OpenFlights,Random,14.98,79.9
+OpenFlights,Random,15.98,78.54
+OpenFlights,Random,16.98,77.21
+OpenFlights,Random,17.98,76.0
+OpenFlights,Random,18.98,74.94
+OpenFlights,Random,19.98,73.73
+OpenFlights,Random,20.97,72.64
+OpenFlights,Random,21.97,71.4
+OpenFlights,Random,22.97,70.34
+OpenFlights,Random,23.97,69.13
+OpenFlights,Random,24.97,67.37
+OpenFlights,Random,25.97,66.28
+OpenFlights,Random,26.97,64.53
+OpenFlights,Random,27.97,63.59
+OpenFlights,Random,28.96,62.47
+OpenFlights,Random,29.96,61.59
+OpenFlights,Random,30.96,60.74
+OpenFlights,Random,31.96,59.72
+OpenFlights,Random,32.96,58.72
+OpenFlights,Random,33.96,57.05
+OpenFlights,Random,34.96,56.08
+OpenFlights,Random,35.96,54.78
+OpenFlights,Random,36.96,54.03
+OpenFlights,Random,37.95,53.18
+OpenFlights,Random,38.95,51.88
+OpenFlights,Random,39.95,50.0
+OpenFlights,Random,40.95,49.0
+OpenFlights,Random,41.95,48.06
+OpenFlights,Random,42.95,46.97
+OpenFlights,Random,43.95,46.13
+OpenFlights,Random,44.95,45.28
+OpenFlights,Random,45.94,44.1
+OpenFlights,Random,46.94,43.16
+OpenFlights,Random,47.94,42.25
+OpenFlights,Random,48.94,41.16
+OpenFlights,Random,49.94,39.89
+OpenFlights,Random,50.94,38.53
+OpenFlights,Random,51.94,37.62
+OpenFlights,Random,52.94,36.35
+OpenFlights,Random,53.93,34.96
+OpenFlights,Random,54.93,33.99
+OpenFlights,Random,55.93,33.08
+OpenFlights,Random,56.93,31.75
+OpenFlights,Random,57.93,30.72
+OpenFlights,Random,58.93,29.72
+OpenFlights,Random,59.93,28.66
+OpenFlights,Random,60.93,27.69
+OpenFlights,Random,61.92,26.79
+OpenFlights,Random,62.92,26.0
+OpenFlights,Random,63.92,25.21
+OpenFlights,Random,64.92,23.97
+OpenFlights,Random,65.92,23.31
+OpenFlights,Random,66.92,22.58
+OpenFlights,Random,67.92,21.67
+OpenFlights,Random,68.92,21.0
+OpenFlights,Random,69.92,19.58
+OpenFlights,Random,70.91,18.67
+OpenFlights,Random,71.91,17.01
+OpenFlights,Random,72.91,15.95
+OpenFlights,Random,73.91,15.28
+OpenFlights,Random,74.91,14.1
+OpenFlights,Random,75.91,12.74
+OpenFlights,Random,76.91,12.05
+OpenFlights,Random,77.91,11.5
+OpenFlights,Random,78.9,10.96
+OpenFlights,Random,79.9,10.32
+OpenFlights,Random,80.9,9.69
+OpenFlights,Random,81.9,8.75
+OpenFlights,Random,82.9,8.26
+OpenFlights,Random,83.9,7.42
+OpenFlights,Random,84.9,6.2
+OpenFlights,Random,85.9,5.78
+OpenFlights,Random,86.89,5.02
+OpenFlights,Random,87.89,4.63
+OpenFlights,Random,88.89,4.27
+OpenFlights,Random,89.89,3.51
+OpenFlights,Random,90.89,1.15
+OpenFlights,Random,91.89,1.0
+OpenFlights,Random,92.89,0.91
+OpenFlights,Random,93.89,0.76
+OpenFlights,Random,94.88,0.42
+OpenFlights,Random,95.88,0.24
+OpenFlights,Random,96.88,0.18
+OpenFlights,Random,97.88,0.15
+OpenFlights,Random,98.88,0.06
+OpenFlights,Random,99.88,0.03
+OpenFlights,Random,100.0,0.0
+OpenFlights,Targeted,1.0,95.37
+OpenFlights,Targeted,2.0,90.98
+OpenFlights,Targeted,3.0,85.5
+OpenFlights,Targeted,4.0,80.3
+OpenFlights,Targeted,4.99,76.3
+OpenFlights,Targeted,5.99,67.55
+OpenFlights,Targeted,6.99,62.98
+OpenFlights,Targeted,7.99,31.27
+OpenFlights,Targeted,8.99,24.39
+OpenFlights,Targeted,9.99,13.5
+OpenFlights,Targeted,10.99,12.86
+OpenFlights,Targeted,11.99,11.26
+OpenFlights,Targeted,12.98,10.11
+OpenFlights,Targeted,13.98,7.11
+OpenFlights,Targeted,14.98,5.54
+OpenFlights,Targeted,15.98,3.33
+OpenFlights,Targeted,16.98,3.33
+OpenFlights,Targeted,17.98,3.33
+OpenFlights,Targeted,18.98,2.72
+OpenFlights,Targeted,19.98,2.66
+OpenFlights,Targeted,20.97,2.33
+OpenFlights,Targeted,21.97,1.03
+OpenFlights,Targeted,22.97,1.03
+OpenFlights,Targeted,23.97,1.03
+OpenFlights,Targeted,24.97,1.03
+OpenFlights,Targeted,25.97,0.73
+OpenFlights,Targeted,26.97,0.73
+OpenFlights,Targeted,27.97,0.61
+OpenFlights,Targeted,28.96,0.61
+OpenFlights,Targeted,29.96,0.61
+OpenFlights,Targeted,30.96,0.61
+OpenFlights,Targeted,31.96,0.45
+OpenFlights,Targeted,32.96,0.45
+OpenFlights,Targeted,33.96,0.39
+OpenFlights,Targeted,34.96,0.39
+OpenFlights,Targeted,35.96,0.39
+OpenFlights,Targeted,36.96,0.39
+OpenFlights,Targeted,37.95,0.39
+OpenFlights,Targeted,38.95,0.36
+OpenFlights,Targeted,39.95,0.33
+OpenFlights,Targeted,40.95,0.33
+OpenFlights,Targeted,41.95,0.33
+OpenFlights,Targeted,42.95,0.33
+OpenFlights,Targeted,43.95,0.33
+OpenFlights,Targeted,44.95,0.24
+OpenFlights,Targeted,45.94,0.24
+OpenFlights,Targeted,46.94,0.24
+OpenFlights,Targeted,47.94,0.24
+OpenFlights,Targeted,48.94,0.24
+OpenFlights,Targeted,49.94,0.24
+OpenFlights,Targeted,50.94,0.24
+OpenFlights,Targeted,51.94,0.24
+OpenFlights,Targeted,52.94,0.24
+OpenFlights,Targeted,53.93,0.24
+OpenFlights,Targeted,54.93,0.18
+OpenFlights,Targeted,55.93,0.15
+OpenFlights,Targeted,56.93,0.15
+OpenFlights,Targeted,57.93,0.15
+OpenFlights,Targeted,58.93,0.15
+OpenFlights,Targeted,59.93,0.15
+OpenFlights,Targeted,60.93,0.15
+OpenFlights,Targeted,61.92,0.15
+OpenFlights,Targeted,62.92,0.15
+OpenFlights,Targeted,63.92,0.15
+OpenFlights,Targeted,64.92,0.15
+OpenFlights,Targeted,65.92,0.15
+OpenFlights,Targeted,66.92,0.15
+OpenFlights,Targeted,67.92,0.15
+OpenFlights,Targeted,68.92,0.15
+OpenFlights,Targeted,69.92,0.15
+OpenFlights,Targeted,70.91,0.15
+OpenFlights,Targeted,71.91,0.15
+OpenFlights,Targeted,72.91,0.15
+OpenFlights,Targeted,73.91,0.12
+OpenFlights,Targeted,74.91,0.12
+OpenFlights,Targeted,75.91,0.12
+OpenFlights,Targeted,76.91,0.12
+OpenFlights,Targeted,77.91,0.06
+OpenFlights,Targeted,78.9,0.03
+OpenFlights,Targeted,79.9,0.03
+OpenFlights,Targeted,80.9,0.03
+OpenFlights,Targeted,81.9,0.03
+OpenFlights,Targeted,82.9,0.03
+OpenFlights,Targeted,83.9,0.03
+OpenFlights,Targeted,84.9,0.03
+OpenFlights,Targeted,85.9,0.03
+OpenFlights,Targeted,86.89,0.03
+OpenFlights,Targeted,87.89,0.03
+OpenFlights,Targeted,88.89,0.03
+OpenFlights,Targeted,89.89,0.03
+OpenFlights,Targeted,90.89,0.03
+OpenFlights,Targeted,91.89,0.03
+OpenFlights,Targeted,92.89,0.03
+OpenFlights,Targeted,93.89,0.03
+OpenFlights,Targeted,94.88,0.03
+OpenFlights,Targeted,95.88,0.03
+OpenFlights,Targeted,96.88,0.03
+OpenFlights,Targeted,97.88,0.03
+OpenFlights,Targeted,98.88,0.03
+OpenFlights,Targeted,99.88,0.03
+OpenFlights,Targeted,100.0,0.0
+CAIDA AS,Random,0.0,100.0
+CAIDA AS,Targeted,0.0,100.0
+CAIDA AS,Random,1.0,98.8
+CAIDA AS,Random,2.0,97.64
+CAIDA AS,Random,3.0,96.44
+CAIDA AS,Random,4.0,95.13
+CAIDA AS,Random,5.0,93.82
+CAIDA AS,Random,6.0,92.28
+CAIDA AS,Random,7.0,91.03
+CAIDA AS,Random,8.0,88.88
+CAIDA AS,Random,9.0,86.33
+CAIDA AS,Random,10.0,84.98
+CAIDA AS,Random,11.0,83.49
+CAIDA AS,Random,12.0,82.25
+CAIDA AS,Random,13.0,80.88
+CAIDA AS,Random,14.0,79.67
+CAIDA AS,Random,15.0,78.34
+CAIDA AS,Random,16.0,77.08
+CAIDA AS,Random,17.0,75.93
+CAIDA AS,Random,18.0,74.33
+CAIDA AS,Random,19.0,72.9
+CAIDA AS,Random,20.0,71.5
+CAIDA AS,Random,20.99,70.22
+CAIDA AS,Random,21.99,69.0
+CAIDA AS,Random,22.99,67.77
+CAIDA AS,Random,23.99,66.58
+CAIDA AS,Random,24.99,65.39
+CAIDA AS,Random,25.99,64.26
+CAIDA AS,Random,26.99,62.82
+CAIDA AS,Random,27.99,61.56
+CAIDA AS,Random,28.99,60.43
+CAIDA AS,Random,29.99,58.94
+CAIDA AS,Random,30.99,57.06
+CAIDA AS,Random,31.99,55.75
+CAIDA AS,Random,32.99,54.42
+CAIDA AS,Random,33.99,53.43
+CAIDA AS,Random,34.99,52.0
+CAIDA AS,Random,35.99,50.74
+CAIDA AS,Random,36.99,49.43
+CAIDA AS,Random,37.99,48.34
+CAIDA AS,Random,38.99,47.1
+CAIDA AS,Random,39.99,45.88
+CAIDA AS,Random,40.99,44.78
+CAIDA AS,Random,41.99,43.61
+CAIDA AS,Random,42.99,42.55
+CAIDA AS,Random,43.99,41.15
+CAIDA AS,Random,44.99,40.12
+CAIDA AS,Random,45.99,39.08
+CAIDA AS,Random,46.99,37.9
+CAIDA AS,Random,47.99,36.88
+CAIDA AS,Random,48.99,35.77
+CAIDA AS,Random,49.99,34.72
+CAIDA AS,Random,50.99,33.61
+CAIDA AS,Random,51.99,32.6
+CAIDA AS,Random,52.99,31.47
+CAIDA AS,Random,53.99,30.58
+CAIDA AS,Random,54.99,29.38
+CAIDA AS,Random,55.99,28.43
+CAIDA AS,Random,56.99,27.35
+CAIDA AS,Random,57.99,26.24
+CAIDA AS,Random,58.99,25.42
+CAIDA AS,Random,59.99,24.49
+CAIDA AS,Random,60.99,23.47
+CAIDA AS,Random,61.98,22.42
+CAIDA AS,Random,62.98,21.4
+CAIDA AS,Random,63.98,20.25
+CAIDA AS,Random,64.98,19.31
+CAIDA AS,Random,65.98,18.24
+CAIDA AS,Random,66.98,16.74
+CAIDA AS,Random,67.98,15.93
+CAIDA AS,Random,68.98,15.02
+CAIDA AS,Random,69.98,14.29
+CAIDA AS,Random,70.98,13.65
+CAIDA AS,Random,71.98,12.75
+CAIDA AS,Random,72.98,11.73
+CAIDA AS,Random,73.98,11.05
+CAIDA AS,Random,74.98,10.08
+CAIDA AS,Random,75.98,9.47
+CAIDA AS,Random,76.98,8.76
+CAIDA AS,Random,77.98,8.33
+CAIDA AS,Random,78.98,7.79
+CAIDA AS,Random,79.98,7.1
+CAIDA AS,Random,80.98,6.52
+CAIDA AS,Random,81.98,5.89
+CAIDA AS,Random,82.98,5.38
+CAIDA AS,Random,83.98,4.96
+CAIDA AS,Random,84.98,4.42
+CAIDA AS,Random,85.98,4.04
+CAIDA AS,Random,86.98,3.47
+CAIDA AS,Random,87.98,3.05
+CAIDA AS,Random,88.98,2.67
+CAIDA AS,Random,89.98,2.22
+CAIDA AS,Random,90.98,1.92
+CAIDA AS,Random,91.98,1.64
+CAIDA AS,Random,92.98,1.3
+CAIDA AS,Random,93.98,1.04
+CAIDA AS,Random,94.98,0.55
+CAIDA AS,Random,95.98,0.35
+CAIDA AS,Random,96.98,0.22
+CAIDA AS,Random,97.98,0.14
+CAIDA AS,Random,98.98,0.06
+CAIDA AS,Random,99.98,0.0
+CAIDA AS,Random,100.0,0.0
+CAIDA AS,Targeted,1.0,62.01
+CAIDA AS,Targeted,2.0,49.79
+CAIDA AS,Targeted,3.0,37.25
+CAIDA AS,Targeted,4.0,26.57
+CAIDA AS,Targeted,5.0,19.52
+CAIDA AS,Targeted,6.0,15.84
+CAIDA AS,Targeted,7.0,11.58
+CAIDA AS,Targeted,8.0,8.76
+CAIDA AS,Targeted,9.0,5.03
+CAIDA AS,Targeted,10.0,0.84
+CAIDA AS,Targeted,11.0,0.39
+CAIDA AS,Targeted,12.0,0.17
+CAIDA AS,Targeted,13.0,0.09
+CAIDA AS,Targeted,14.0,0.06
+CAIDA AS,Targeted,15.0,0.03
+CAIDA AS,Targeted,16.0,0.02
+CAIDA AS,Targeted,17.0,0.02
+CAIDA AS,Targeted,18.0,0.02
+CAIDA AS,Targeted,19.0,0.01
+CAIDA AS,Targeted,20.0,0.01
+CAIDA AS,Targeted,20.99,0.01
+CAIDA AS,Targeted,21.99,0.01
+CAIDA AS,Targeted,22.99,0.01
+CAIDA AS,Targeted,23.99,0.01
+CAIDA AS,Targeted,24.99,0.01
+CAIDA AS,Targeted,25.99,0.01
+CAIDA AS,Targeted,26.99,0.01
+CAIDA AS,Targeted,27.99,0.01
+CAIDA AS,Targeted,28.99,0.01
+CAIDA AS,Targeted,29.99,0.01
+CAIDA AS,Targeted,30.99,0.01
+CAIDA AS,Targeted,31.99,0.01
+CAIDA AS,Targeted,32.99,0.01
+CAIDA AS,Targeted,33.99,0.01
+CAIDA AS,Targeted,34.99,0.01
+CAIDA AS,Targeted,35.99,0.0
+CAIDA AS,Targeted,36.99,0.0
+CAIDA AS,Targeted,37.99,0.0
+CAIDA AS,Targeted,38.99,0.0
+CAIDA AS,Targeted,39.99,0.0
+CAIDA AS,Targeted,40.99,0.0
+CAIDA AS,Targeted,41.99,0.0
+CAIDA AS,Targeted,42.99,0.0
+CAIDA AS,Targeted,43.99,0.0
+CAIDA AS,Targeted,44.99,0.0
+CAIDA AS,Targeted,45.99,0.0
+CAIDA AS,Targeted,46.99,0.0
+CAIDA AS,Targeted,47.99,0.0
+CAIDA AS,Targeted,48.99,0.0
+CAIDA AS,Targeted,49.99,0.0
+CAIDA AS,Targeted,50.99,0.0
+CAIDA AS,Targeted,51.99,0.0
+CAIDA AS,Targeted,52.99,0.0
+CAIDA AS,Targeted,53.99,0.0
+CAIDA AS,Targeted,54.99,0.0
+CAIDA AS,Targeted,55.99,0.0
+CAIDA AS,Targeted,56.99,0.0
+CAIDA AS,Targeted,57.99,0.0
+CAIDA AS,Targeted,58.99,0.0
+CAIDA AS,Targeted,59.99,0.0
+CAIDA AS,Targeted,60.99,0.0
+CAIDA AS,Targeted,61.98,0.0
+CAIDA AS,Targeted,62.98,0.0
+CAIDA AS,Targeted,63.98,0.0
+CAIDA AS,Targeted,64.98,0.0
+CAIDA AS,Targeted,65.98,0.0
+CAIDA AS,Targeted,66.98,0.0
+CAIDA AS,Targeted,67.98,0.0
+CAIDA AS,Targeted,68.98,0.0
+CAIDA AS,Targeted,69.98,0.0
+CAIDA AS,Targeted,70.98,0.0
+CAIDA AS,Targeted,71.98,0.0
+CAIDA AS,Targeted,72.98,0.0
+CAIDA AS,Targeted,73.98,0.0
+CAIDA AS,Targeted,74.98,0.0
+CAIDA AS,Targeted,75.98,0.0
+CAIDA AS,Targeted,76.98,0.0
+CAIDA AS,Targeted,77.98,0.0
+CAIDA AS,Targeted,78.98,0.0
+CAIDA AS,Targeted,79.98,0.0
+CAIDA AS,Targeted,80.98,0.0
+CAIDA AS,Targeted,81.98,0.0
+CAIDA AS,Targeted,82.98,0.0
+CAIDA AS,Targeted,83.98,0.0
+CAIDA AS,Targeted,84.98,0.0
+CAIDA AS,Targeted,85.98,0.0
+CAIDA AS,Targeted,86.98,0.0
+CAIDA AS,Targeted,87.98,0.0
+CAIDA AS,Targeted,88.98,0.0
+CAIDA AS,Targeted,89.98,0.0
+CAIDA AS,Targeted,90.98,0.0
+CAIDA AS,Targeted,91.98,0.0
+CAIDA AS,Targeted,92.98,0.0
+CAIDA AS,Targeted,93.98,0.0
+CAIDA AS,Targeted,94.98,0.0
+CAIDA AS,Targeted,95.98,0.0
+CAIDA AS,Targeted,96.98,0.0
+CAIDA AS,Targeted,97.98,0.0
+CAIDA AS,Targeted,98.98,0.0
+CAIDA AS,Targeted,99.98,0.0
+CAIDA AS,Targeted,100.0,0.0
+Human GRN,Random,0.0,100.0
+Human GRN,Targeted,0.0,100.0
+Human GRN,Random,1.0,98.99
+Human GRN,Random,1.99,97.92
+Human GRN,Random,2.99,96.88
+Human GRN,Random,3.99,95.87
+Human GRN,Random,4.99,94.86
+Human GRN,Random,5.98,93.84
+Human GRN,Random,6.98,92.83
+Human GRN,Random,7.98,91.8
+Human GRN,Random,8.98,90.74
+Human GRN,Random,9.97,89.68
+Human GRN,Random,10.97,88.62
+Human GRN,Random,11.97,87.53
+Human GRN,Random,12.96,86.52
+Human GRN,Random,13.96,85.46
+Human GRN,Random,14.96,84.38
+Human GRN,Random,15.96,83.37
+Human GRN,Random,16.95,82.37
+Human GRN,Random,17.95,81.33
+Human GRN,Random,18.95,80.26
+Human GRN,Random,19.95,79.21
+Human GRN,Random,20.94,78.16
+Human GRN,Random,21.94,77.03
+Human GRN,Random,22.94,76.01
+Human GRN,Random,23.93,74.94
+Human GRN,Random,24.93,73.94
+Human GRN,Random,25.93,72.92
+Human GRN,Random,26.93,71.78
+Human GRN,Random,27.92,70.72
+Human GRN,Random,28.92,69.7
+Human GRN,Random,29.92,68.51
+Human GRN,Random,30.92,67.49
+Human GRN,Random,31.91,66.35
+Human GRN,Random,32.91,65.36
+Human GRN,Random,33.91,64.01
+Human GRN,Random,34.9,63.0
+Human GRN,Random,35.9,62.02
+Human GRN,Random,36.9,61.0
+Human GRN,Random,37.9,59.99
+Human GRN,Random,38.89,58.97
+Human GRN,Random,39.89,57.98
+Human GRN,Random,40.89,56.96
+Human GRN,Random,41.89,55.94
+Human GRN,Random,42.88,54.94
+Human GRN,Random,43.88,53.87
+Human GRN,Random,44.88,52.85
+Human GRN,Random,45.87,51.81
+Human GRN,Random,46.87,50.74
+Human GRN,Random,47.87,49.68
+Human GRN,Random,48.87,48.7
+Human GRN,Random,49.86,47.68
+Human GRN,Random,50.86,46.68
+Human GRN,Random,51.86,45.69
+Human GRN,Random,52.86,44.67
+Human GRN,Random,53.85,43.67
+Human GRN,Random,54.85,42.72
+Human GRN,Random,55.85,41.76
+Human GRN,Random,56.84,40.62
+Human GRN,Random,57.84,39.64
+Human GRN,Random,58.84,38.61
+Human GRN,Random,59.84,37.63
+Human GRN,Random,60.83,36.63
+Human GRN,Random,61.83,35.72
+Human GRN,Random,62.83,34.72
+Human GRN,Random,63.83,33.74
+Human GRN,Random,64.82,32.55
+Human GRN,Random,65.82,31.54
+Human GRN,Random,66.82,30.56
+Human GRN,Random,67.81,29.55
+Human GRN,Random,68.81,28.54
+Human GRN,Random,69.81,27.22
+Human GRN,Random,70.81,26.28
+Human GRN,Random,71.8,25.32
+Human GRN,Random,72.8,24.37
+Human GRN,Random,73.8,23.42
+Human GRN,Random,74.8,22.54
+Human GRN,Random,75.79,21.62
+Human GRN,Random,76.79,20.62
+Human GRN,Random,77.79,19.58
+Human GRN,Random,78.78,18.47
+Human GRN,Random,79.78,17.58
+Human GRN,Random,80.78,16.14
+Human GRN,Random,81.78,15.1
+Human GRN,Random,82.77,14.23
+Human GRN,Random,83.77,13.23
+Human GRN,Random,84.77,12.23
+Human GRN,Random,85.77,11.26
+Human GRN,Random,86.76,10.39
+Human GRN,Random,87.76,9.14
+Human GRN,Random,88.76,8.27
+Human GRN,Random,89.75,7.32
+Human GRN,Random,90.75,6.3
+Human GRN,Random,91.75,5.45
+Human GRN,Random,92.75,4.71
+Human GRN,Random,93.74,3.95
+Human GRN,Random,94.74,3.17
+Human GRN,Random,95.74,2.37
+Human GRN,Random,96.74,1.55
+Human GRN,Random,97.73,0.84
+Human GRN,Random,98.73,0.2
+Human GRN,Random,99.73,0.02
+Human GRN,Random,100.0,0.0
+Human GRN,Targeted,1.0,90.29
+Human GRN,Targeted,1.99,83.4
+Human GRN,Targeted,2.99,75.4
+Human GRN,Targeted,3.99,68.98
+Human GRN,Targeted,4.99,64.6
+Human GRN,Targeted,5.98,61.27
+Human GRN,Targeted,6.98,58.73
+Human GRN,Targeted,7.98,56.29
+Human GRN,Targeted,8.98,54.44
+Human GRN,Targeted,9.97,52.28
+Human GRN,Targeted,10.97,50.31
+Human GRN,Targeted,11.97,48.72
+Human GRN,Targeted,12.96,47.05
+Human GRN,Targeted,13.96,45.26
+Human GRN,Targeted,14.96,43.41
+Human GRN,Targeted,15.96,41.5
+Human GRN,Targeted,16.95,39.84
+Human GRN,Targeted,17.95,38.05
+Human GRN,Targeted,18.95,36.71
+Human GRN,Targeted,19.95,34.96
+Human GRN,Targeted,20.94,33.4
+Human GRN,Targeted,21.94,31.62
+Human GRN,Targeted,22.94,29.91
+Human GRN,Targeted,23.93,28.14
+Human GRN,Targeted,24.93,26.51
+Human GRN,Targeted,25.93,24.99
+Human GRN,Targeted,26.93,23.07
+Human GRN,Targeted,27.92,21.6
+Human GRN,Targeted,28.92,20.59
+Human GRN,Targeted,29.92,19.04
+Human GRN,Targeted,30.92,17.84
+Human GRN,Targeted,31.91,16.29
+Human GRN,Targeted,32.91,15.1
+Human GRN,Targeted,33.91,13.83
+Human GRN,Targeted,34.9,12.94
+Human GRN,Targeted,35.9,11.85
+Human GRN,Targeted,36.9,11.06
+Human GRN,Targeted,37.9,10.19
+Human GRN,Targeted,38.89,9.22
+Human GRN,Targeted,39.89,8.37
+Human GRN,Targeted,40.89,7.48
+Human GRN,Targeted,41.89,6.94
+Human GRN,Targeted,42.88,5.84
+Human GRN,Targeted,43.88,5.15
+Human GRN,Targeted,44.88,4.73
+Human GRN,Targeted,45.87,4.26
+Human GRN,Targeted,46.87,3.6
+Human GRN,Targeted,47.87,3.08
+Human GRN,Targeted,48.87,2.77
+Human GRN,Targeted,49.86,2.39
+Human GRN,Targeted,50.86,1.75
+Human GRN,Targeted,51.86,1.65
+Human GRN,Targeted,52.86,0.74
+Human GRN,Targeted,53.85,0.71
+Human GRN,Targeted,54.85,0.57
+Human GRN,Targeted,55.85,0.47
+Human GRN,Targeted,56.84,0.15
+Human GRN,Targeted,57.84,0.13
+Human GRN,Targeted,58.84,0.13
+Human GRN,Targeted,59.84,0.12
+Human GRN,Targeted,60.83,0.11
+Human GRN,Targeted,61.83,0.1
+Human GRN,Targeted,62.83,0.08
+Human GRN,Targeted,63.83,0.08
+Human GRN,Targeted,64.82,0.05
+Human GRN,Targeted,65.82,0.05
+Human GRN,Targeted,66.82,0.05
+Human GRN,Targeted,67.81,0.04
+Human GRN,Targeted,68.81,0.03
+Human GRN,Targeted,69.81,0.02
+Human GRN,Targeted,70.81,0.02
+Human GRN,Targeted,71.8,0.02
+Human GRN,Targeted,72.8,0.02
+Human GRN,Targeted,73.8,0.02
+Human GRN,Targeted,74.8,0.02
+Human GRN,Targeted,75.79,0.02
+Human GRN,Targeted,76.79,0.02
+Human GRN,Targeted,77.79,0.02
+Human GRN,Targeted,78.78,0.02
+Human GRN,Targeted,79.78,0.01
+Human GRN,Targeted,80.78,0.01
+Human GRN,Targeted,81.78,0.01
+Human GRN,Targeted,82.77,0.01
+Human GRN,Targeted,83.77,0.01
+Human GRN,Targeted,84.77,0.01
+Human GRN,Targeted,85.77,0.01
+Human GRN,Targeted,86.76,0.01
+Human GRN,Targeted,87.76,0.01
+Human GRN,Targeted,88.76,0.01
+Human GRN,Targeted,89.75,0.01
+Human GRN,Targeted,90.75,0.01
+Human GRN,Targeted,91.75,0.01
+Human GRN,Targeted,92.75,0.0
+Human GRN,Targeted,93.74,0.0
+Human GRN,Targeted,94.74,0.0
+Human GRN,Targeted,95.74,0.0
+Human GRN,Targeted,96.74,0.0
+Human GRN,Targeted,97.73,0.0
+Human GRN,Targeted,98.73,0.0
+Human GRN,Targeted,99.73,0.0
+Human GRN,Targeted,100.0,0.0

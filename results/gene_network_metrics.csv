@@ -1,0 +1,11 @@
+Metric,Value
+Total number of nodes,23871.0
+Total number of edges,607151.0
+Number of connected components,4.0
+Largest component nodes,23865.0
+Largest component edges,607148.0
+Average degree,50.881877226063274
+Network density,0.0021321604603613507
+Average clustering coefficient,0.0009261601085768158
+Average shortest path length,3.1441332495285983
+Sampled diameter lower bound,7.0
