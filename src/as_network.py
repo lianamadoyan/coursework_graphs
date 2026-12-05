@@ -1,21 +1,32 @@
+
 import pandas as pd
 import networkx as nx
 import matplotlib.pyplot as plt
+import random
+from collections import Counter
+from pathlib import Path
+
+# Project directory
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # 1. Load the dataset
-file_path = "../data/raw/20261101.as-rel.txt"
+
+file_path = BASE_DIR / "data" / "raw" / "internet.txt"
 
 with open(file_path, "r") as file:
     lines = file.readlines()
 
+
 # 2. Inspect the dataset
+
 print("--- Dataset information ---")
 print("Total lines:", len(lines))
 
 print("\nFirst 10 lines:")
 for line in lines[:10]:
     print(line.strip())
+
 
 # 3. Separate metadata from network records
 
@@ -64,9 +75,8 @@ print("\nFirst 10 relationships:")
 for relationship in relationships[:10]:
     print(relationship)
 
-# 5. Count relationship types
 
-from collections import Counter
+# 5. Count relationship types
 
 relationship_counts = Counter(
     relationship[2] for relationship in relationships
@@ -76,6 +86,7 @@ print("\n--- Relationship types ---")
 print("Provider-Customer (-1):", relationship_counts[-1])
 print("Peer-to-Peer (0):", relationship_counts[0])
 print("Sibling-to-Sibling (1):", relationship_counts[1])
+
 
 # 6. Build an undirected AS graph
 
@@ -93,11 +104,13 @@ print("Number of nodes:", G.number_of_nodes())
 print("Number of edges:", G.number_of_edges())
 print("Is directed:", G.is_directed())
 
+
 # 7. Connected components
 
 components = list(nx.connected_components(G))
 
 largest_component = max(components, key=len)
+
 LCC = G.subgraph(largest_component).copy()
 
 print("\n--- Connected components ---")
@@ -106,76 +119,69 @@ print("Largest component nodes:", LCC.number_of_nodes())
 print("Largest component edges:", LCC.number_of_edges())
 
 
-# 8. Structural analysis
+# 8. Standardized structural analysis
 
-print("\nCalculating average degree...", flush=True)
-average_degree = sum(dict(G.degree()).values()) / G.number_of_nodes()
-print("Average degree:", round(average_degree, 4), flush=True)
+print("\n--- Standardized structural analysis ---")
 
-print("\nCalculating density...", flush=True)
-density = nx.density(G)
-print("Network density:", round(density, 6), flush=True)
+rng = random.Random(42)
 
-# 8. Structural analysis
+nodes = list(LCC.nodes())
 
-import random
-
-# 8.1 Average degree
-average_degree = sum(dict(G.degree()).values()) / G.number_of_nodes()
-
-# 8.2 Network density
-density = nx.density(G)
-
-print("\n--- Structural analysis ---")
-print("Average degree:", round(average_degree, 4))
-print("Network density:", round(density, 6))
-
-
-# 8.3 Approximate average clustering coefficient
-random.seed(42)
-
-sample_nodes = random.sample(list(G.nodes()), 1000)
-
-clustering_values = nx.clustering(
-    G,
-    nodes=sample_nodes
+# Average degree
+average_degree = (
+    sum(dict(LCC.degree()).values()) /
+    LCC.number_of_nodes()
 )
 
-average_clustering = sum(
-    clustering_values.values()
-) / len(clustering_values)
+# Network density
+density = nx.density(LCC)
 
-print("Approximate average clustering coefficient:",
-      round(average_clustering, 4))
+# Average clustering coefficient (sample of 1000 nodes)
+clustering_sample = rng.sample(
+    nodes, min(1000, len(nodes))
+)
 
+average_clustering = nx.average_clustering(
+    LCC, nodes=clustering_sample
+)
 
-# 8.4 Approximate average shortest path length
-path_sample = random.sample(list(G.nodes()), 50)
+# Average shortest path length (sample of 50 source nodes)
+path_sample = rng.sample(
+    nodes, min(50, len(nodes))
+)
 
-sample_distances = []
-sample_eccentricities = []
+all_distances = []
 
-for node in path_sample:
-    distances = nx.single_source_shortest_path_length(G, node)
+for source in path_sample:
+    distances = nx.single_source_shortest_path_length(
+        LCC, source
+    )
+    all_distances.extend(distances.values())
 
-    sample_distances.extend(distances.values())
-    sample_eccentricities.append(max(distances.values()))
+average_path_length = (
+    sum(all_distances) / len(all_distances)
+)
 
-average_path_length = sum(sample_distances) / len(sample_distances)
+# Sampled diameter lower bound
+sampled_diameter = 0
 
-print("Approximate average shortest path length:",
-      round(average_path_length, 4))
+for source in path_sample:
+    distances = nx.single_source_shortest_path_length(
+        LCC, source
+    )
+    sampled_diameter = max(
+        sampled_diameter,
+        max(distances.values())
+    )
 
+print("Average degree:", round(average_degree, 4))
+print("Network density:", round(density, 6))
+print("Average clustering coefficient:", round(average_clustering, 4))
+print("Average shortest path length:", round(average_path_length, 4))
+print("Sampled diameter lower bound:", sampled_diameter)
 
-# 8.5 Sampled diameter lower bound
-diameter_lower_bound = max(sample_eccentricities)
-
-print("Sampled diameter lower bound:",
-      diameter_lower_bound)
 
 # 9. Network visualization
-
-import matplotlib.pyplot as plt
 
 # Select 300 nodes with the highest degree
 top_nodes = sorted(
@@ -220,44 +226,48 @@ plt.axis("off")
 plt.tight_layout()
 
 plt.savefig(
-    "../results/as_network.png",
+    BASE_DIR / "results" / "as_network.png",
     dpi=300,
     bbox_inches="tight"
 )
 
 plt.show()
 
-# 10. Save structural metrics
 
-import pandas as pd
+# 10. Save standardized structural metrics
 
 metrics = pd.DataFrame({
     "Metric": [
-        "Number of nodes",
-        "Number of edges",
+        "Total number of nodes",
+        "Total number of edges",
         "Number of connected components",
+        "Largest component nodes",
+        "Largest component edges",
         "Average degree",
         "Network density",
-        "Approximate average clustering coefficient",
-        "Approximate average shortest path length",
+        "Average clustering coefficient",
+        "Average shortest path length",
         "Sampled diameter lower bound"
     ],
+
     "Value": [
         G.number_of_nodes(),
         G.number_of_edges(),
-        len(components),
+        nx.number_connected_components(G),
+        LCC.number_of_nodes(),
+        LCC.number_of_edges(),
         average_degree,
         density,
         average_clustering,
         average_path_length,
-        diameter_lower_bound
+        sampled_diameter
     ]
 })
 
 metrics.to_csv(
-    "../results/as_network_metrics.csv",
+    BASE_DIR / "results" / "as_network_metrics.csv",
     index=False
 )
 
-print("\nMetrics saved successfully!")
-
+print("\nStandardized metrics saved successfully!")
+print(metrics)

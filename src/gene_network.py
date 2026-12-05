@@ -1,8 +1,22 @@
 
 import pandas as pd
+import networkx as nx
+import matplotlib.pyplot as plt
+import random
+from pathlib import Path
 
-# Load gene regulatory network data
-file_path = "../data/raw/genes.txt"
+
+# Project directory
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+RESULTS_DIR = BASE_DIR / "results"
+RESULTS_DIR.mkdir(exist_ok=True)
+
+
+# 1. Load gene regulatory network data
+
+file_path = BASE_DIR / "data" / "raw" / "genes.txt"
 
 columns = [
     "Regulator",
@@ -13,7 +27,6 @@ columns = [
     "Target_Type"
 ]
 
-# Read the dataset
 df = pd.read_csv(
     file_path,
     sep="\t",
@@ -22,211 +35,118 @@ df = pd.read_csv(
     dtype=str
 )
 
-# 1. Dataset information
+
+# 2. Dataset information
+
 print("===== DATASET INFORMATION =====")
 print("Dataset shape:", df.shape)
 print("Total records:", len(df))
 
-# 2. First records
 print("\n===== FIRST 10 RECORDS =====")
 print(df.head(10))
 
-# 3. Regulator types
 print("\n===== REGULATOR TYPES =====")
 print(df["Regulator_Type"].value_counts())
 
-# 4. Target types
 print("\n===== TARGET TYPES =====")
 print(df["Target_Type"].value_counts())
 
-# 5. Unique nodes
-print("\n===== UNIQUE NODES =====")
-print("Unique regulators:", df["Regulator"].nunique())
-print("Unique targets:", df["Target"].nunique())
-
-# 6. Duplicate interactions
-print("\n===== DUPLICATE INTERACTIONS =====")
-print("Duplicate rows:", df.duplicated().sum())
-
-# 7. Missing values
 print("\n===== MISSING VALUES =====")
 print(df.isnull().sum())
 
-import networkx as nx
+print("\n===== DUPLICATE ROWS =====")
+print("Duplicate rows:", df.duplicated().sum())
 
-# Create a directed graph
+
+# 3. Build a directed graph
+
 G = nx.DiGraph()
 
-# Add regulatory interactions
 for _, row in df.iterrows():
 
     regulator = row["Regulator_ID"]
     target = row["Target_ID"]
 
-    # Add regulator node
     G.add_node(
         regulator,
         name=row["Regulator"],
         node_type=row["Regulator_Type"]
     )
 
-    # Add target node
     G.add_node(
         target,
         name=row["Target"],
         node_type=row["Target_Type"]
     )
 
-    # Add directed edge
     G.add_edge(regulator, target)
 
-# Basic graph information
-print("\n===== GENE REGULATORY NETWORK =====")
+
+# 4. Basic graph information
+
+print("\n===== DIRECTED GENE REGULATORY NETWORK =====")
 print("Number of nodes:", G.number_of_nodes())
 print("Number of edges:", G.number_of_edges())
 print("Is directed:", G.is_directed())
 
-# Node types
+
+# 5. Node types
+
 node_types = {}
 
 for node, attributes in G.nodes(data=True):
+
     node_type = attributes["node_type"]
+
     node_types[node_type] = node_types.get(node_type, 0) + 1
 
 print("\n===== NODE TYPES =====")
+
 for node_type, count in node_types.items():
     print(node_type, ":", count)
 
-# Connected components
-print("\nNumber of weakly connected components:",
-      nx.number_weakly_connected_components(G))
 
-print("Number of strongly connected components:",
-      nx.number_strongly_connected_components(G))
+# 6. Connected components in directed graph
 
-# ===== STRUCTURAL METRICS =====
+print("\n===== DIRECTED CONNECTED COMPONENTS =====")
 
-print("\n===== STRUCTURAL METRICS =====")
-
-# Number of nodes and edges
-print("Nodes:", G.number_of_nodes())
-print("Edges:", G.number_of_edges())
-
-# Average degree
-degrees = dict(G.degree())
-average_degree = sum(degrees.values()) / G.number_of_nodes()
-
-print("Average degree:", average_degree)
-
-# Network density
-density = nx.density(G)
-print("Network density:", density)
-
-# Average in-degree and out-degree
-in_degrees = dict(G.in_degree())
-out_degrees = dict(G.out_degree())
-
-average_in_degree = sum(in_degrees.values()) / G.number_of_nodes()
-average_out_degree = sum(out_degrees.values()) / G.number_of_nodes()
-
-print("Average in-degree:", average_in_degree)
-print("Average out-degree:", average_out_degree)
-
-# Highest out-degree regulators
-top_regulators = sorted(
-    G.out_degree(),
-    key=lambda x: x[1],
-    reverse=True
-)[:10]
-
-print("\n===== TOP 10 REGULATORS =====")
-
-for node, degree in top_regulators:
-    print(G.nodes[node]["name"], degree)
-
-# Highest in-degree target genes
-top_targets = sorted(
-    G.in_degree(),
-    key=lambda x: x[1],
-    reverse=True
-)[:10]
-
-print("\n===== TOP 10 TARGETS =====")
-
-for node, degree in top_targets:
-    print(G.nodes[node]["name"], degree)
-
-# Check duplicate regulator-target pairs by IDs
-
-unique_pairs = df[
-    ["Regulator_ID", "Target_ID"]
-].drop_duplicates()
-
-print("\n===== UNIQUE INTERACTIONS =====")
-print("Total records:", len(df))
-print("Unique interactions:", len(unique_pairs))
-print("Repeated interactions:", len(df) - len(unique_pairs))
-
-import matplotlib.pyplot as plt
-
-# Degree distribution
-in_degrees = [degree for _, degree in G.in_degree()]
-out_degrees = [degree for _, degree in G.out_degree()]
-
-plt.figure(figsize=(10, 6))
-
-plt.hist(
-    in_degrees,
-    bins=50,
-    alpha=0.6,
-    label="In-degree"
+print(
+    "Weakly connected components:",
+    nx.number_weakly_connected_components(G)
 )
 
-plt.hist(
-    out_degrees,
-    bins=50,
-    alpha=0.6,
-    label="Out-degree"
+print(
+    "Strongly connected components:",
+    nx.number_strongly_connected_components(G)
 )
 
-plt.xlabel("Degree")
-plt.ylabel("Number of nodes")
-plt.title("Degree Distribution of Human Gene Regulatory Network")
-plt.legend()
-plt.grid(alpha=0.3)
 
-plt.savefig("../results/gene_degree_distribution.png", dpi=300)
-plt.show()
+# 7. Directed regulator-target visualization
 
+# Select five regulators with the largest number of distinct targets
 
+regulator_counts = (
+    df.groupby("Regulator_ID")["Target_ID"]
+    .nunique()
+    .sort_values(ascending=False)
+)
 
-# ===== REGULATOR-TARGET VISUALIZATION =====
+selected_regulators = regulator_counts.head(5).index.tolist()
 
-import matplotlib.pyplot as plt
-
-# Select top 5 regulators by out-degree
-top_regulators = sorted(
-    G.out_degree(),
-    key=lambda x: x[1],
-    reverse=True
-)[:5]
-
-regulator_nodes = {node for node, degree in top_regulators}
+regulator_nodes = set(selected_regulators)
 selected_nodes = set(regulator_nodes)
 
-# Select up to 15 targets for each regulator
-for regulator, degree in top_regulators:
+for regulator in selected_regulators:
+
     targets = list(G.successors(regulator))
     selected_nodes.update(targets[:15])
 
-# Create subgraph
 H = G.subgraph(selected_nodes).copy()
 
-print("\n===== REGULATOR-TARGET SUBGRAPH =====")
+print("\n===== DIRECTED SUBNETWORK =====")
 print("Nodes:", H.number_of_nodes())
 print("Edges:", H.number_of_edges())
 
-# Create a bipartite layout
 pos = nx.bipartite_layout(
     H,
     nodes=list(regulator_nodes),
@@ -234,12 +154,10 @@ pos = nx.bipartite_layout(
     scale=3
 )
 
-# Separate regulators and target genes
 target_nodes = set(H.nodes()) - regulator_nodes
 
 plt.figure(figsize=(16, 12))
 
-# Draw edges
 nx.draw_networkx_edges(
     H,
     pos,
@@ -250,7 +168,6 @@ nx.draw_networkx_edges(
     arrowsize=12
 )
 
-# Draw target genes
 nx.draw_networkx_nodes(
     H,
     pos,
@@ -260,7 +177,6 @@ nx.draw_networkx_nodes(
     label="Target genes"
 )
 
-# Draw regulators
 nx.draw_networkx_nodes(
     H,
     pos,
@@ -270,7 +186,6 @@ nx.draw_networkx_nodes(
     label="Regulators"
 )
 
-# Label regulators
 labels = {
     node: G.nodes[node]["name"]
     for node in regulator_nodes
@@ -284,50 +199,248 @@ nx.draw_networkx_labels(
     font_weight="bold"
 )
 
-plt.title("Top 5 Gene Regulators and Their Target Genes")
+plt.title("Gene Regulators and Their Target Genes")
 plt.legend()
 plt.axis("off")
 
 plt.savefig(
-    "../results/gene_regulator_subnetwork.png",
+    RESULTS_DIR / "gene_regulator_subnetwork.png",
     dpi=300,
     bbox_inches="tight"
 )
 
 plt.show()
 
-# ===== SAVE GENE NETWORK METRICS =====
 
-import pandas as pd
+# 8. Create an undirected projection
+
+G_undirected = G.to_undirected()
+
+components = list(nx.connected_components(G_undirected))
+
+largest_component = max(components, key=len)
+
+LCC = G_undirected.subgraph(largest_component).copy()
+
+print("\n===== UNDIRECTED GENE REGULATORY NETWORK =====")
+print("Number of nodes:", G_undirected.number_of_nodes())
+print("Number of edges:", G_undirected.number_of_edges())
+print("Number of connected components:", len(components))
+print("Largest component nodes:", LCC.number_of_nodes())
+print("Largest component edges:", LCC.number_of_edges())
+
+
+# 9. Check isolated nodes
+
+isolated_nodes = list(nx.isolates(G_undirected))
+
+print("\n===== ISOLATED NODES =====")
+print("Number of isolated nodes:", len(isolated_nodes))
+
+if isolated_nodes:
+
+    for node in isolated_nodes[:20]:
+
+        print(
+            node,
+            G_undirected.nodes[node].get("name", "Unknown")
+        )
+
+else:
+    print("No isolated nodes found.")
+
+
+# 10. Undirected network visualization
+
+# Find the node with the highest degree in the largest component
+
+central_node = max(
+    LCC.degree(),
+    key=lambda x: x[1]
+)[0]
+
+# Select 200 connected nodes using BFS
+
+bfs_nodes = list(
+    nx.bfs_tree(LCC, source=central_node).nodes()
+)
+
+selected_nodes = bfs_nodes[:min(200, len(bfs_nodes))]
+
+# Create an induced subgraph
+
+H_undirected = LCC.subgraph(selected_nodes).copy()
+
+print("\n===== UNDIRECTED VISUALIZATION SUBGRAPH =====")
+print("Selected nodes:", H_undirected.number_of_nodes())
+print("Selected edges:", H_undirected.number_of_edges())
+
+print(
+    "Connected components:",
+    nx.number_connected_components(H_undirected)
+)
+
+# Draw the subgraph
+
+plt.figure(figsize=(14, 11))
+
+pos = nx.spring_layout(
+    H_undirected,
+    seed=42,
+    k=0.35,
+    iterations=100
+)
+
+nx.draw_networkx_edges(
+    H_undirected,
+    pos,
+    edge_color="gray",
+    width=0.7,
+    alpha=0.5
+)
+
+nx.draw_networkx_nodes(
+    H_undirected,
+    pos,
+    node_color="skyblue",
+    node_size=45,
+    alpha=0.9
+)
+
+plt.title("Human Gene Regulatory Network (Undirected Subgraph)")
+plt.axis("off")
+
+plt.savefig(
+    RESULTS_DIR / "gene_undirected_network.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
+
+
+# 11. Standardized structural analysis
+
+print("\n===== STANDARDIZED STRUCTURAL ANALYSIS =====")
+
+rng = random.Random(42)
+
+nodes = list(LCC.nodes())
+
+
+# Average degree
+
+comparison_average_degree = (
+    sum(dict(LCC.degree()).values()) / LCC.number_of_nodes()
+)
+
+
+# Network density
+
+comparison_density = nx.density(LCC)
+
+
+# Average clustering coefficient
+# Sample of up to 1000 nodes
+
+clustering_sample = rng.sample(
+    nodes,
+    min(1000, len(nodes))
+)
+
+comparison_clustering = nx.average_clustering(
+    LCC,
+    nodes=clustering_sample
+)
+
+
+# Average shortest path length
+# Sample of up to 50 source nodes
+
+path_sample = rng.sample(
+    nodes,
+    min(50, len(nodes))
+)
+
+all_distances = []
+
+for source in path_sample:
+
+    distances = nx.single_source_shortest_path_length(
+        LCC,
+        source
+    )
+
+    all_distances.extend(distances.values())
+
+comparison_average_path = (
+    sum(all_distances) / len(all_distances)
+)
+
+
+# Sampled diameter lower bound
+
+sampled_diameter = 0
+
+for source in path_sample:
+
+    distances = nx.single_source_shortest_path_length(
+        LCC,
+        source
+    )
+
+    sampled_diameter = max(
+        sampled_diameter,
+        max(distances.values())
+    )
+
+
+print("Average degree:", round(comparison_average_degree, 4))
+print("Network density:", round(comparison_density, 6))
+print("Average clustering coefficient:", round(comparison_clustering, 4))
+print("Average shortest path length:", round(comparison_average_path, 4))
+print("Sampled diameter lower bound:", sampled_diameter)
+
+
+# 12. Save standardized network metrics
 
 metrics = pd.DataFrame({
+
     "Metric": [
-        "Number of nodes",
-        "Number of edges",
-        "Number of weakly connected components",
-        "Number of strongly connected components",
+        "Total number of nodes",
+        "Total number of edges",
+        "Number of connected components",
+        "Largest component nodes",
+        "Largest component edges",
         "Average degree",
-        "Average in-degree",
-        "Average out-degree",
-        "Network density"
+        "Network density",
+        "Average clustering coefficient",
+        "Average shortest path length",
+        "Sampled diameter lower bound"
     ],
+
     "Value": [
-        G.number_of_nodes(),
-        G.number_of_edges(),
-        nx.number_weakly_connected_components(G),
-        nx.number_strongly_connected_components(G),
-        average_degree,
-        average_in_degree,
-        average_out_degree,
-        density
+        G_undirected.number_of_nodes(),
+        G_undirected.number_of_edges(),
+        nx.number_connected_components(G_undirected),
+        LCC.number_of_nodes(),
+        LCC.number_of_edges(),
+        comparison_average_degree,
+        comparison_density,
+        comparison_clustering,
+        comparison_average_path,
+        sampled_diameter
     ]
 })
 
+
 metrics.to_csv(
-    "../results/gene_network_metrics.csv",
+    RESULTS_DIR / "gene_network_metrics.csv",
     index=False
 )
 
-print("\nMetrics saved successfully!")
+
+print("\n===== SAVED STANDARDIZED METRICS =====")
 print(metrics)
 
+print("\nStandardized metrics saved successfully!")
