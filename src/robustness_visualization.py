@@ -1,4 +1,3 @@
-
 import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
@@ -35,17 +34,21 @@ for method in methods:
             linewidth=2
         )
 
-plt.xlabel("Հեռացված գագաթների տոկոսը (%)")
-plt.ylabel("Ամենամեծ կապակցված բաղադրիչի չափը (%)")
-title = "Պատահական հեռացում" if method == "Random" else "Նպատակային հեռացում"
-plt.title(f"Ցանցերի կայունությունը․ {title}")
-plt.legend()
-plt.grid(True, alpha=0.3)
-plt.tight_layout()
+    plt.xlabel("Հեռացված գագաթների տոկոսը (%)", fontsize=12)
+    plt.ylabel("Ամենամեծ կապակցված բաղադրիչի չափը (%)", fontsize=12)
 
-output_path = RESULTS_DIR / f"robustness_{method.lower()}.png"
+    title = "Պատահական հեռացում" if method == "Random" else "Նպատակային հեռացում"
 
-plt.savefig(output_path, dpi=300)
-plt.show()
+    plt.title(f"Ցանցերի կայունությունը․ {title}", fontsize=14)
 
-print(f"Saved: {output_path}")
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+
+    plt.tight_layout()
+
+    output_path = RESULTS_DIR / f"robustness_{method.lower()}.png"
+
+    plt.savefig(output_path, dpi=300)
+    plt.show()
+
+    print(f"Saved: {output_path}")
