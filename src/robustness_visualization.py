@@ -35,19 +35,17 @@ for method in methods:
             linewidth=2
         )
 
-    plt.xlabel("Removed nodes (%)")
-    plt.ylabel("Largest component (%)")
+plt.xlabel("Հեռացված գագաթների տոկոսը (%)")
+plt.ylabel("Ամենամեծ կապակցված բաղադրիչի չափը (%)")
+title = "Պատահական հեռացում" if method == "Random" else "Նպատակային հեռացում"
+plt.title(f"Ցանցերի կայունությունը․ {title}")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
 
-    plt.title(f"Network Robustness - {method} Removal")
+output_path = RESULTS_DIR / f"robustness_{method.lower()}.png"
 
-    plt.legend()
-    plt.grid(True, alpha=0.3)
+plt.savefig(output_path, dpi=300)
+plt.show()
 
-    plt.tight_layout()
-
-    output_path = RESULTS_DIR / f"robustness_{method.lower()}.png"
-
-    plt.savefig(output_path, dpi=300)
-    plt.show()
-
-    print(f"Saved: {output_path}")
+print(f"Saved: {output_path}")
