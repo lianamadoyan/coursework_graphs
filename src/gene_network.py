@@ -38,24 +38,24 @@ df = pd.read_csv(
 
 # 2. Dataset information
 
-print("===== DATASET INFORMATION =====")
-print("Dataset shape:", df.shape)
-print("Total records:", len(df))
+print("===== ՏՎՅԱԼՆԵՐԻ ԲԱԶԱՅԻ ՏԵՂԵԿՈՒԹՅՈՒՆՆԵՐ =====")
+print("Տվյալների չափը:", df.shape)
+print("Գրառումների ընդհանուր քանակ:", len(df))
 
-print("\n===== FIRST 10 RECORDS =====")
+print("\n===== ԱՌԱՋԻՆ 10 ԳՐԱՌՈՒՄՆԵՐԸ =====")
 print(df.head(10))
 
-print("\n===== REGULATOR TYPES =====")
+print("\n===== ԿԱՐԳԱՎՈՐԻՉՆԵՐԻ ՏԵՍԱԿՆԵՐԸ =====")
 print(df["Regulator_Type"].value_counts())
 
-print("\n===== TARGET TYPES =====")
+print("\n===== ԹԻՐԱԽ ԳԵՆԵՐԻ ՏԵՍԱԿՆԵՐԸ =====")
 print(df["Target_Type"].value_counts())
 
-print("\n===== MISSING VALUES =====")
+print("\n===== ԲԱՑԱԿԱՅՈՂ ԱՐԺԵՔՆԵՐ =====")
 print(df.isnull().sum())
 
-print("\n===== DUPLICATE ROWS =====")
-print("Duplicate rows:", df.duplicated().sum())
+print("\n===== ԿՐԿՆՎՈՂ ՏՈՂԵՐ =====")
+print("Կրկնվող տողերի քանակ:", df.duplicated().sum())
 
 
 # 3. Build a directed graph
@@ -84,10 +84,10 @@ for _, row in df.iterrows():
 
 # 4. Basic graph information
 
-print("\n===== DIRECTED GENE REGULATORY NETWORK =====")
-print("Number of nodes:", G.number_of_nodes())
-print("Number of edges:", G.number_of_edges())
-print("Is directed:", G.is_directed())
+print("\n===== ՈՒՂՂՈՐԴՎԱԾ ԳԵՆԵՐԻ ԿԱՐԳԱՎՈՐԻՉ ՑԱՆՑ =====")
+print("Գագաթների քանակ:", G.number_of_nodes())
+print("Կողերի քանակ:", G.number_of_edges())
+print("Ուղղորդված է:", G.is_directed())
 
 
 # 5. Node types
@@ -100,7 +100,7 @@ for node, attributes in G.nodes(data=True):
 
     node_types[node_type] = node_types.get(node_type, 0) + 1
 
-print("\n===== NODE TYPES =====")
+print("\n===== ԳԱԳԱԹՆԵՐԻ ՏԵՍԱԿՆԵՐԸ =====")
 
 for node_type, count in node_types.items():
     print(node_type, ":", count)
@@ -108,15 +108,15 @@ for node_type, count in node_types.items():
 
 # 6. Connected components in directed graph
 
-print("\n===== DIRECTED CONNECTED COMPONENTS =====")
+print("\n===== ՈՒՂՂՈՐԴՎԱԾ ՑԱՆՑԻ ԿԱՊԱԿՑՎԱԾ ԲԱՂԱԴՐԻՉՆԵՐ =====")
 
 print(
-    "Weakly connected components:",
+    "Թույլ կապակցված բաղադրիչների քանակ:",
     nx.number_weakly_connected_components(G)
 )
 
 print(
-    "Strongly connected components:",
+    "Ուժեղ կապակցված բաղադրիչների քանակ:",
     nx.number_strongly_connected_components(G)
 )
 
@@ -143,9 +143,9 @@ for regulator in selected_regulators:
 
 H = G.subgraph(selected_nodes).copy()
 
-print("\n===== DIRECTED SUBNETWORK =====")
-print("Nodes:", H.number_of_nodes())
-print("Edges:", H.number_of_edges())
+print("\n===== ՈՒՂՂՈՐԴՎԱԾ ԵՆԹԱՑԱՆՑ =====")
+print("Գագաթների քանակ:", H.number_of_nodes())
+print("Կողերի քանակ:", H.number_of_edges())
 
 pos = nx.bipartite_layout(
     H,
@@ -174,7 +174,7 @@ nx.draw_networkx_nodes(
     nodelist=list(target_nodes),
     node_color="skyblue",
     node_size=100,
-    label="Target genes"
+    label="Թիրախ գեներ"
 )
 
 nx.draw_networkx_nodes(
@@ -183,7 +183,7 @@ nx.draw_networkx_nodes(
     nodelist=list(regulator_nodes),
     node_color="orange",
     node_size=500,
-    label="Regulators"
+    label="Կարգավորող գեներ"
 )
 
 labels = {
@@ -199,7 +199,7 @@ nx.draw_networkx_labels(
     font_weight="bold"
 )
 
-plt.title("Gene Regulators and Their Target Genes")
+plt.title("Գեների կարգավորիչներն ու դրանց թիրախ գեները")
 plt.legend()
 plt.axis("off")
 
@@ -222,20 +222,20 @@ largest_component = max(components, key=len)
 
 LCC = G_undirected.subgraph(largest_component).copy()
 
-print("\n===== UNDIRECTED GENE REGULATORY NETWORK =====")
-print("Number of nodes:", G_undirected.number_of_nodes())
-print("Number of edges:", G_undirected.number_of_edges())
-print("Number of connected components:", len(components))
-print("Largest component nodes:", LCC.number_of_nodes())
-print("Largest component edges:", LCC.number_of_edges())
+print("\n===== ՉՈՒՂՂՈՐԴՎԱԾ ԳԵՆԵՐԻ ԿԱՐԳԱՎՈՐԻՉ ՑԱՆՑ =====")
+print("Գագաթների ընդհանուր քանակ:", G_undirected.number_of_nodes())
+print("Կողերի ընդհանուր քանակ:", G_undirected.number_of_edges())
+print("Կապակցված բաղադրիչների քանակ:", len(components))
+print("Ամենամեծ բաղադրիչի գագաթների քանակ:", LCC.number_of_nodes())
+print("Ամենամեծ բաղադրիչի կողերի քանակ:", LCC.number_of_edges())
 
 
 # 9. Check isolated nodes
 
 isolated_nodes = list(nx.isolates(G_undirected))
 
-print("\n===== ISOLATED NODES =====")
-print("Number of isolated nodes:", len(isolated_nodes))
+print("\n===== ՄԵԿՈՒՍԱՑՎԱԾ ԳԱԳԱԹՆԵՐ =====")
+print("Մեկուսացված գագաթների քանակ:", len(isolated_nodes))
 
 if isolated_nodes:
 
@@ -247,7 +247,7 @@ if isolated_nodes:
         )
 
 else:
-    print("No isolated nodes found.")
+    print("Մեկուսացված գագաթներ չեն հայտնաբերվել։")
 
 
 # 10. Undirected network visualization
@@ -271,12 +271,12 @@ selected_nodes = bfs_nodes[:min(200, len(bfs_nodes))]
 
 H_undirected = LCC.subgraph(selected_nodes).copy()
 
-print("\n===== UNDIRECTED VISUALIZATION SUBGRAPH =====")
-print("Selected nodes:", H_undirected.number_of_nodes())
-print("Selected edges:", H_undirected.number_of_edges())
+print("\n===== ՉՈՒՂՂՈՐԴՎԱԾ ԵՆԹԱՑԱՆՑԻ ՊԱՏԿԵՐՈՒՄ =====")
+print("Ընտրված գագաթների քանակ:", H_undirected.number_of_nodes())
+print("Ընտրված կողերի քանակ:", H_undirected.number_of_edges())
 
 print(
-    "Connected components:",
+    "Կապակցված բաղադրիչների քանակ:",
     nx.number_connected_components(H_undirected)
 )
 
@@ -307,7 +307,7 @@ nx.draw_networkx_nodes(
     alpha=0.9
 )
 
-plt.title("Human Gene Regulatory Network (Undirected Subgraph)")
+plt.title("Մարդու գեների կարգավորիչ ցանց (չուղղորդված ենթացանց)")
 plt.axis("off")
 
 plt.savefig(
@@ -321,7 +321,7 @@ plt.show()
 
 # 11. Standardized structural analysis
 
-print("\n===== STANDARDIZED STRUCTURAL ANALYSIS =====")
+print("\n===== ԿԱՌՈՒՑՎԱԾՔԱՅԻՆ ՑՈՒՑԱՆԻՇՆԵՐԻ ՀԱՇՎԱՐԿ =====")
 
 rng = random.Random(42)
 
@@ -395,31 +395,31 @@ for source in path_sample:
     )
 
 
-print("Average degree:", round(comparison_average_degree, 4))
-print("Network density:", round(comparison_density, 6))
-print("Average clustering coefficient:", round(comparison_clustering, 4))
-print("Average shortest path length:", round(comparison_average_path, 4))
-print("Sampled diameter lower bound:", sampled_diameter)
+print("Միջին աստիճան:", round(comparison_average_degree, 4))
+print("Ցանցի խտություն:", round(comparison_density, 6))
+print("Միջին կլաստերացման գործակից:", round(comparison_clustering, 4))
+print("Միջին ամենակարճ ճանապարհի երկարություն:", round(comparison_average_path, 4))
+print("Ցանցի տրամագծի ստորին գնահատական:", sampled_diameter)
 
 
 # 12. Save standardized network metrics
 
 metrics = pd.DataFrame({
 
-    "Metric": [
-        "Total number of nodes",
-        "Total number of edges",
-        "Number of connected components",
-        "Largest component nodes",
-        "Largest component edges",
-        "Average degree",
-        "Network density",
-        "Average clustering coefficient",
-        "Average shortest path length",
-        "Sampled diameter lower bound"
+    "Ցուցանիշ": [
+        "Գագաթների ընդհանուր քանակ",
+        "Կողերի ընդհանուր քանակ",
+        "Կապակցված բաղադրիչների քանակ",
+        "Ամենամեծ բաղադրիչի գագաթների քանակ",
+        "Ամենամեծ բաղադրիչի կողերի քանակ",
+        "Միջին աստիճան",
+        "Ցանցի խտություն",
+        "Միջին կլաստերացման գործակից",
+        "Միջին ամենակարճ ճանապարհի երկարություն",
+        "Ցանցի տրամագծի ստորին գնահատական"
     ],
 
-    "Value": [
+    "Արժեք": [
         G_undirected.number_of_nodes(),
         G_undirected.number_of_edges(),
         nx.number_connected_components(G_undirected),
@@ -436,11 +436,12 @@ metrics = pd.DataFrame({
 
 metrics.to_csv(
     RESULTS_DIR / "gene_network_metrics.csv",
-    index=False
+    index=False,
+    encoding="utf-8-sig"
 )
 
 
-print("\n===== SAVED STANDARDIZED METRICS =====")
+print("\n===== ՊԱՀՊԱՆՎԱԾ ԿԱՌՈՒՑՎԱԾՔԱՅԻՆ ՑՈՒՑԱՆԻՇՆԵՐ =====")
 print(metrics)
 
-print("\nStandardized metrics saved successfully!")
+print("\nԿառուցվածքային ցուցանիշները հաջողությամբ պահպանվել են։")

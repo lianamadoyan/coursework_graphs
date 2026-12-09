@@ -6,8 +6,13 @@ import random
 from collections import Counter
 from pathlib import Path
 
+
 # Project directory
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+RESULTS_DIR = BASE_DIR / "results"
+RESULTS_DIR.mkdir(exist_ok=True)
 
 
 # 1. Load the dataset
@@ -20,10 +25,10 @@ with open(file_path, "r") as file:
 
 # 2. Inspect the dataset
 
-print("--- Dataset information ---")
-print("Total lines:", len(lines))
+print("--- ՏՎՅԱԼՆԵՐԻ ԲԱԶԱՅԻ ՏԵՂԵԿՈՒԹՅՈՒՆՆԵՐ ---")
+print("Տողերի ընդհանուր քանակ:", len(lines))
 
-print("\nFirst 10 lines:")
+print("\nԱռաջին 10 տողերը:")
 for line in lines[:10]:
     print(line.strip())
 
@@ -42,11 +47,11 @@ metadata_lines = [
     if line.lstrip().startswith("#")
 ]
 
-print("\n--- Data structure ---")
-print("Metadata lines:", len(metadata_lines))
-print("Network records:", len(data_lines))
+print("\n--- ՏՎՅԱԼՆԵՐԻ ԿԱՌՈՒՑՎԱԾՔ ---")
+print("Մետատվյալներ պարունակող տողերի քանակ:", len(metadata_lines))
+print("Ցանցային գրառումների քանակ:", len(data_lines))
 
-print("\nFirst 10 network records:")
+print("\nԱռաջին 10 ցանցային գրառումները:")
 for line in data_lines[:10]:
     print(line)
 
@@ -68,10 +73,10 @@ for line in data_lines:
                 (as1, as2, relationship_type)
             )
 
-print("\n--- Parsed relationships ---")
-print("Total relationships:", len(relationships))
+print("\n--- ՄՇԱԿՎԱԾ ԿԱՊԵՐ ---")
+print("Կապերի ընդհանուր քանակ:", len(relationships))
 
-print("\nFirst 10 relationships:")
+print("\nԱռաջին 10 կապերը:")
 for relationship in relationships[:10]:
     print(relationship)
 
@@ -82,10 +87,10 @@ relationship_counts = Counter(
     relationship[2] for relationship in relationships
 )
 
-print("\n--- Relationship types ---")
-print("Provider-Customer (-1):", relationship_counts[-1])
-print("Peer-to-Peer (0):", relationship_counts[0])
-print("Sibling-to-Sibling (1):", relationship_counts[1])
+print("\n--- ԿԱՊԵՐԻ ՏԵՍԱԿՆԵՐ ---")
+print("Մատակարար-հաճախորդ (-1):", relationship_counts[-1])
+print("Հավասարազոր կապ (0):", relationship_counts[0])
+print("Համատեղ կազմակերպություններ (1):", relationship_counts[1])
 
 
 # 6. Build an undirected AS graph
@@ -99,10 +104,10 @@ for as1, as2, relationship_type in relationships:
         relationship_type=relationship_type
     )
 
-print("\n--- AS Network information ---")
-print("Number of nodes:", G.number_of_nodes())
-print("Number of edges:", G.number_of_edges())
-print("Is directed:", G.is_directed())
+print("\n--- ԻՆՏԵՐՆԵՏԱՅԻՆ ՑԱՆՑԻ ՏԵՂԵԿՈՒԹՅՈՒՆՆԵՐ ---")
+print("Գագաթների քանակ:", G.number_of_nodes())
+print("Կողերի քանակ:", G.number_of_edges())
+print("Ուղղորդված է:", G.is_directed())
 
 
 # 7. Connected components
@@ -113,30 +118,36 @@ largest_component = max(components, key=len)
 
 LCC = G.subgraph(largest_component).copy()
 
-print("\n--- Connected components ---")
-print("Number of components:", len(components))
-print("Largest component nodes:", LCC.number_of_nodes())
-print("Largest component edges:", LCC.number_of_edges())
+print("\n--- ԿԱՊԱԿՑՎԱԾ ԲԱՂԱԴՐԻՉՆԵՐ ---")
+print("Կապակցված բաղադրիչների քանակ:", len(components))
+print("Ամենամեծ բաղադրիչի գագաթների քանակ:", LCC.number_of_nodes())
+print("Ամենամեծ բաղադրիչի կողերի քանակ:", LCC.number_of_edges())
 
 
 # 8. Standardized structural analysis
 
-print("\n--- Standardized structural analysis ---")
+print("\n--- ԿԱՌՈՒՑՎԱԾՔԱՅԻՆ ՑՈՒՑԱՆԻՇՆԵՐԻ ՀԱՇՎԱՐԿ ---")
 
 rng = random.Random(42)
 
 nodes = list(LCC.nodes())
 
+
 # Average degree
+
 average_degree = (
     sum(dict(LCC.degree()).values()) /
     LCC.number_of_nodes()
 )
 
+
 # Network density
+
 density = nx.density(LCC)
 
+
 # Average clustering coefficient (sample of 1000 nodes)
+
 clustering_sample = rng.sample(
     nodes, min(1000, len(nodes))
 )
@@ -145,7 +156,9 @@ average_clustering = nx.average_clustering(
     LCC, nodes=clustering_sample
 )
 
+
 # Average shortest path length (sample of 50 source nodes)
+
 path_sample = rng.sample(
     nodes, min(50, len(nodes))
 )
@@ -162,7 +175,9 @@ average_path_length = (
     sum(all_distances) / len(all_distances)
 )
 
+
 # Sampled diameter lower bound
+
 sampled_diameter = 0
 
 for source in path_sample:
@@ -174,16 +189,17 @@ for source in path_sample:
         max(distances.values())
     )
 
-print("Average degree:", round(average_degree, 4))
-print("Network density:", round(density, 6))
-print("Average clustering coefficient:", round(average_clustering, 4))
-print("Average shortest path length:", round(average_path_length, 4))
-print("Sampled diameter lower bound:", sampled_diameter)
+print("Միջին աստիճան:", round(average_degree, 4))
+print("Ցանցի խտություն:", round(density, 6))
+print("Միջին կլաստերացման գործակից:", round(average_clustering, 4))
+print("Միջին ամենակարճ ճանապարհի երկարություն:", round(average_path_length, 4))
+print("Ցանցի տրամագծի ստորին գնահատական:", sampled_diameter)
 
 
 # 9. Network visualization
 
 # Select 300 nodes with the highest degree
+
 top_nodes = sorted(
     G.degree(),
     key=lambda x: x[1],
@@ -192,17 +208,23 @@ top_nodes = sorted(
 
 top_node_ids = [node for node, degree in top_nodes]
 
+
 # Create a subgraph
+
 visual_graph = G.subgraph(top_node_ids).copy()
 
+
 # Calculate node positions
+
 pos = nx.spring_layout(
     visual_graph,
     seed=42,
     iterations=30
 )
 
+
 # Draw the network
+
 plt.figure(figsize=(14, 10))
 
 nx.draw_networkx_edges(
@@ -221,12 +243,16 @@ nx.draw_networkx_nodes(
     alpha=0.8
 )
 
-plt.title("CAIDA AS Network - Top 300 Nodes", fontsize=16)
+plt.title(
+    "Ինտերնետային ցանց (CAIDA AS)․ 300 ամենամեծ աստիճան ունեցող գագաթներ",
+    fontsize=16
+)
+
 plt.axis("off")
 plt.tight_layout()
 
 plt.savefig(
-    BASE_DIR / "results" / "as_network.png",
+    RESULTS_DIR / "as_network.png",
     dpi=300,
     bbox_inches="tight"
 )
@@ -237,20 +263,20 @@ plt.show()
 # 10. Save standardized structural metrics
 
 metrics = pd.DataFrame({
-    "Metric": [
-        "Total number of nodes",
-        "Total number of edges",
-        "Number of connected components",
-        "Largest component nodes",
-        "Largest component edges",
-        "Average degree",
-        "Network density",
-        "Average clustering coefficient",
-        "Average shortest path length",
-        "Sampled diameter lower bound"
+    "Ցուցանիշ": [
+        "Գագաթների ընդհանուր քանակ",
+        "Կողերի ընդհանուր քանակ",
+        "Կապակցված բաղադրիչների քանակ",
+        "Ամենամեծ բաղադրիչի գագաթների քանակ",
+        "Ամենամեծ բաղադրիչի կողերի քանակ",
+        "Միջին աստիճան",
+        "Ցանցի խտություն",
+        "Միջին կլաստերացման գործակից",
+        "Միջին ամենակարճ ճանապարհի երկարություն",
+        "Ցանցի տրամագծի ստորին գնահատական"
     ],
 
-    "Value": [
+    "Արժեք": [
         G.number_of_nodes(),
         G.number_of_edges(),
         nx.number_connected_components(G),
@@ -265,9 +291,12 @@ metrics = pd.DataFrame({
 })
 
 metrics.to_csv(
-    BASE_DIR / "results" / "as_network_metrics.csv",
-    index=False
+    RESULTS_DIR / "as_network_metrics.csv",
+    index=False,
+    encoding="utf-8-sig"
 )
 
-print("\nStandardized metrics saved successfully!")
+print("\n===== ՊԱՀՊԱՆՎԱԾ ԿԱՌՈՒՑՎԱԾՔԱՅԻՆ ՑՈՒՑԱՆԻՇՆԵՐ =====")
 print(metrics)
+
+print("\nԿառուցվածքային ցուցանիշները հաջողությամբ պահպանվել են։")

@@ -5,10 +5,15 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 import random
 
-# Project directory
-BASE_DIR = Path(__file__).resolve().parent.parent
 
-# 1. Load the dataset
+# 1. Project directory
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+RESULTS_DIR = BASE_DIR / "results"
+RESULTS_DIR.mkdir(exist_ok=True)
+
+
+# 2. Load dataset
 
 file_path = BASE_DIR / "data" / "raw" / "flights.txt"
 
@@ -31,22 +36,22 @@ routes = pd.read_csv(
 )
 
 
-# 2. Initial data exploration
+# 3. Initial data inspection
 
-print("\n--- Dataset information ---")
-print("Dataset shape:", routes.shape)
+print("\n--- Տվյալների նախնական ուսումնասիրություն ---")
+print("Տվյալների չափը:", routes.shape)
 
-print("\nFirst 5 rows:")
+print("\nԱռաջին 5 տողերը:")
 print(routes.head())
 
-print("\nMissing values:")
+print("\nԲացակայող արժեքներ:")
 print(routes.isnull().sum())
 
-print("Duplicate rows:", routes.duplicated().sum())
-print("Total records:", len(routes))
+print("Կրկնվող տողեր:", routes.duplicated().sum())
+print("Գրառումների ընդհանուր քանակ:", len(routes))
 
 
-# 3. Data cleaning
+# 4. Data cleaning
 
 edges = routes[
     ["Source airport", "Destination airport"]
@@ -61,11 +66,11 @@ edges = edges[
     edges["Source airport"] != edges["Destination airport"]
 ]
 
-print("\n--- Data cleaning ---")
-print("Valid route records:", len(edges))
+print("\n--- Տվյալների մաքրում ---")
+print("Վավեր երթուղիների քանակ:", len(edges))
 
 
-# 4. Build an undirected graph
+# 5. Build undirected graph
 
 G = nx.Graph()
 
@@ -73,13 +78,13 @@ G.add_edges_from(
     edges.itertuples(index=False, name=None)
 )
 
-print("\n--- Network information ---")
-print("Number of nodes:", G.number_of_nodes())
-print("Number of edges:", G.number_of_edges())
-print("Is directed:", G.is_directed())
+print("\n--- Ցանցի ընդհանուր տեղեկություններ ---")
+print("Գագաթների քանակ:", G.number_of_nodes())
+print("Կողերի քանակ:", G.number_of_edges())
+print("Ուղղորդված է:", G.is_directed())
 
 
-# 5. Connected components
+# 6. Find connected components
 
 components = list(nx.connected_components(G))
 
@@ -87,15 +92,15 @@ largest_component = max(components, key=len)
 
 LCC = G.subgraph(largest_component).copy()
 
-print("\n--- Connected components ---")
-print("Number of components:", len(components))
-print("Largest component nodes:", LCC.number_of_nodes())
-print("Largest component edges:", LCC.number_of_edges())
+print("\n--- Կապակցված բաղադրիչներ ---")
+print("Կապակցված բաղադրիչների քանակ:", len(components))
+print("Ամենամեծ բաղադրիչի գագաթների քանակ:", LCC.number_of_nodes())
+print("Ամենամեծ բաղադրիչի կողերի քանակ:", LCC.number_of_edges())
 
 
-# 6. Standardized structural analysis
+# 7. Calculate structural metrics
 
-print("\n--- Standardized structural analysis ---")
+print("\n--- Կառուցվածքային ցուցանիշների հաշվարկ ---")
 
 rng = random.Random(42)
 
@@ -110,7 +115,9 @@ average_degree = (
 # Network density
 density = nx.density(LCC)
 
-# Average clustering coefficient (sample of 1000 nodes)
+# Average clustering coefficient
+# Sample up to 1000 nodes
+
 clustering_sample = rng.sample(
     nodes, min(1000, len(nodes))
 )
@@ -119,7 +126,9 @@ average_clustering = nx.average_clustering(
     LCC, nodes=clustering_sample
 )
 
-# Average shortest path length (sample of 50 source nodes)
+# Average shortest path length
+# Sample up to 50 source nodes
+
 path_sample = rng.sample(
     nodes, min(50, len(nodes))
 )
@@ -137,6 +146,7 @@ average_path_length = (
 )
 
 # Sampled diameter lower bound
+
 sampled_diameter = 0
 
 for source in path_sample:
@@ -148,30 +158,30 @@ for source in path_sample:
         max(distances.values())
     )
 
-print("Average degree:", round(average_degree, 4))
-print("Network density:", round(density, 6))
-print("Average clustering coefficient:", round(average_clustering, 4))
-print("Average shortest path length:", round(average_path_length, 4))
-print("Sampled diameter lower bound:", sampled_diameter)
+print("Միջին աստիճան:", round(average_degree, 4))
+print("Ցանցի խտություն:", round(density, 6))
+print("Միջին կլաստերացման գործակից:", round(average_clustering, 4))
+print("Միջին ամենակարճ ճանապարհի երկարություն:", round(average_path_length, 4))
+print("Ցանցի տրամագծի ստորին գնահատական:", sampled_diameter)
 
 
-# 7. Save standardized structural metrics
+# 8. Save structural metrics
 
 metrics = pd.DataFrame({
-    "Metric": [
-        "Total number of nodes",
-        "Total number of edges",
-        "Number of connected components",
-        "Largest component nodes",
-        "Largest component edges",
-        "Average degree",
-        "Network density",
-        "Average clustering coefficient",
-        "Average shortest path length",
-        "Sampled diameter lower bound"
+    "Ցուցանիշ": [
+        "Գագաթների ընդհանուր քանակ",
+        "Կողերի ընդհանուր քանակ",
+        "Կապակցված բաղադրիչների քանակ",
+        "Ամենամեծ բաղադրիչի գագաթների քանակ",
+        "Ամենամեծ բաղադրիչի կողերի քանակ",
+        "Միջին աստիճան",
+        "Ցանցի խտություն",
+        "Միջին կլաստերացման գործակից",
+        "Միջին ամենակարճ ճանապարհի երկարություն",
+        "Ցանցի տրամագծի ստորին գնահատական"
     ],
 
-    "Value": [
+    "Արժեք": [
         G.number_of_nodes(),
         G.number_of_edges(),
         nx.number_connected_components(G),
@@ -186,14 +196,15 @@ metrics = pd.DataFrame({
 })
 
 metrics.to_csv(
-    BASE_DIR / "results" / "openflights_metrics.csv",
-    index=False
+    RESULTS_DIR / "openflights_metrics.csv",
+    index=False,
+    encoding="utf-8-sig"
 )
 
-print("\nStandardized metrics saved successfully!")
+print("\nԿառուցվածքային ցուցանիշները հաջողությամբ պահպանվել են։")
 
 
-# 8. Network visualization
+# 9. Visualize network
 
 plt.figure(figsize=(14, 10))
 
@@ -220,17 +231,20 @@ nx.draw_networkx_nodes(
     alpha=0.8
 )
 
-plt.title("OpenFlights Airport Network", fontsize=16)
+plt.title(
+    "Օդային տրանսպորտային ցանց (OpenFlights)",
+    fontsize=16
+)
 
 plt.axis("off")
 plt.tight_layout()
 
 plt.savefig(
-    BASE_DIR / "results" / "openflights_network.png",
+    RESULTS_DIR / "openflights_network.png",
     dpi=300,
     bbox_inches="tight"
 )
 
 plt.show()
 
-print("\nNetwork visualization saved successfully!")
+print("\nՑանցի գրաֆիկական պատկերը հաջողությամբ պահպանվել է։")
