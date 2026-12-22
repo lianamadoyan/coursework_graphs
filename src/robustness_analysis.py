@@ -1,7 +1,6 @@
 import pandas as pd
 import networkx as nx
 import random
-import matplotlib.pyplot as plt
 from pathlib import Path
 
 
@@ -31,30 +30,31 @@ def load_openflights():
         names=columns
     )
 
-    df = df[
-        (df["Source ID"] != "\\N") &
-        (df["Destination ID"] != "\\N")
+    # Select airport codes
+
+    edges = df[
+        ["Source", "Destination"]
     ].copy()
 
-    df["Source ID"] = pd.to_numeric(
-        df["Source ID"], errors="coerce"
-    )
+    # Remove missing values
 
-    df["Destination ID"] = pd.to_numeric(
-        df["Destination ID"], errors="coerce"
-    )
+    edges = edges.replace(r"^\s*$", pd.NA, regex=True)
+    edges = edges.replace(r"^\\N$", pd.NA, regex=True)
 
-    df = df.dropna(
-        subset=["Source ID", "Destination ID"]
-    )
+    edges = edges.dropna()
 
-    df["Source ID"] = df["Source ID"].astype(int)
-    df["Destination ID"] = df["Destination ID"].astype(int)
+    # Remove self-loops
 
-    G = nx.from_pandas_edgelist(
-        df,
-        source="Source ID",
-        target="Destination ID"
+    edges = edges[
+        edges["Source"] != edges["Destination"]
+    ]
+
+    # Build undirected graph
+
+    G = nx.Graph()
+
+    G.add_edges_from(
+        edges.itertuples(index=False, name=None)
     )
 
     return G
@@ -106,6 +106,12 @@ def load_caida():
                         relationship_type=relationship_type
                     )
 
+    # Remove self-loops
+
+    G.remove_edges_from(
+        list(nx.selfloop_edges(G))
+    )
+
     return G
 
 
@@ -132,18 +138,34 @@ def load_gene_network():
         dtype=str
     )
 
+    # Remove missing values
+
+    df = df.dropna(
+        subset=["Regulator_ID", "Target_ID"]
+    )
+
+    # Build directed graph
+
     G = nx.DiGraph()
 
-    for _, row in df.iterrows():
+    for row in df.itertuples(index=False):
 
-        regulator = row["Regulator_ID"]
-        target = row["Target_ID"]
+        regulator = row.Regulator_ID
+        target = row.Target_ID
 
         G.add_edge(regulator, target)
 
     # Convert directed graph to undirected projection
 
-    return G.to_undirected()
+    G_undirected = G.to_undirected()
+
+    # Remove self-loops
+
+    G_undirected.remove_edges_from(
+        list(nx.selfloop_edges(G_undirected))
+    )
+
+    return G_undirected
 
 
 # 5. Keep largest connected component
@@ -171,106 +193,163 @@ def analyze_robustness(G, network_name):
     print("Initial nodes:", initial_nodes)
     print("Initial edges:", G.number_of_edges())
 
-    # Use the same initial network for both experiments
+    # Number of random experiments
 
-    random_nodes = list(G.nodes())
-    random.Random(42).shuffle(random_nodes)
-
-    targeted_nodes = sorted(
-        G.degree(),
-        key=lambda x: x[1],
-        reverse=True
-    )
-
-    targeted_nodes = [
-        node for node, degree in targeted_nodes
-    ]
+    num_trials = 10
 
     results = []
 
-    # Initial state: no nodes removed
+    # Targeted removal based on initial degree
 
-    results.append({
-        "Network": network_name,
-        "Method": "Random",
-        "Removed nodes (%)": 0,
-        "Largest component (%)": 100
-    })
+    targeted_nodes = sorted(
+        G.nodes(),
+        key=lambda node: G.degree(node),
+        reverse=True
+    )
 
-    results.append({
-        "Network": network_name,
-        "Method": "Targeted",
-        "Removed nodes (%)": 0,
-        "Largest component (%)": 100
-    })
+    # Run random and targeted experiments
 
-    # Run both removal experiments
+    for method in ["Random", "Targeted"]:
 
-    for method, removal_order in [
-        ("Random", random_nodes),
-        ("Targeted", targeted_nodes)
-    ]:
+        trials = num_trials if method == "Random" else 1
 
-        current_graph = G.copy()
+        experiment_results = []
 
-        # Remove nodes in batches of approximately 1%
+        for trial in range(trials):
 
-        batch_size = max(1, initial_nodes // 100)
+            print(
+                f"{method} experiment: {trial + 1}/{trials}"
+            )
 
-        for start in range(0, initial_nodes, batch_size):
+            # Create a copy of the initial graph
 
-            batch = removal_order[
-                start:start + batch_size
-            ]
+            current_graph = G.copy()
 
-            current_graph.remove_nodes_from(batch)
+            # Define removal order
 
-            if current_graph.number_of_nodes() == 0:
+            if method == "Random":
 
-                largest_size = 0
+                removal_order = list(G.nodes())
+
+                random.Random(42 + trial).shuffle(
+                    removal_order
+                )
 
             else:
 
-                largest_size = max(
-                    len(component)
-                    for component in nx.connected_components(
-                        current_graph
-                    )
+                removal_order = targeted_nodes
+
+            # Initial state: no nodes removed
+
+            trial_results = [100.0]
+
+            previous_count = 0
+
+            # Remove approximately 1% at each step
+
+            for percentage in range(1, 101):
+
+                removed_count = round(
+                    initial_nodes * percentage / 100
                 )
 
-            removed_percentage = min(
-                100,
-                round(
-                    min(start + len(batch), initial_nodes)
-                    / initial_nodes * 100,
-                    2
+                batch = removal_order[
+                    previous_count:removed_count
+                ]
+
+                current_graph.remove_nodes_from(batch)
+
+                previous_count = removed_count
+
+                # Find the largest connected component
+
+                if current_graph.number_of_nodes() == 0:
+
+                    largest_size = 0
+
+                else:
+
+                    largest_size = max(
+                        len(component)
+                        for component in nx.connected_components(
+                            current_graph
+                        )
+                    )
+
+                # Calculate relative component size
+
+                largest_percentage = (
+                    largest_size / initial_nodes * 100
                 )
+
+                trial_results.append(
+                    largest_percentage
+                )
+
+            experiment_results.append(
+                trial_results
             )
 
-            largest_percentage = round(
-                largest_size / initial_nodes * 100,
-                2
+        # Calculate mean and standard deviation
+
+        experiments_df = pd.DataFrame(
+            experiment_results
+        )
+
+        mean_values = experiments_df.mean(axis=0)
+
+        std_values = experiments_df.std(
+            axis=0
+        ).fillna(0)
+
+        # Save results for each removal percentage
+
+        for percentage in range(101):
+
+            removed_count = round(
+                initial_nodes * percentage / 100
+            )
+
+            removed_percentage = (
+                removed_count / initial_nodes * 100
             )
 
             results.append({
                 "Network": network_name,
+
                 "Method": method,
-                "Removed nodes (%)": removed_percentage,
-                "Largest component (%)": largest_percentage
+
+                "Removed nodes (%)": round(
+                    removed_percentage, 2
+                ),
+
+                "Largest component (%)": round(
+                    mean_values[percentage], 2
+                ),
+
+                "SD": round(
+                    std_values[percentage], 2
+                )
             })
 
-    print("Random and targeted removal completed!")
+    print(
+        "Random and targeted removal completed!"
+    )
 
     return results
 
 
 # 7. Load all three networks
 
+print("Loading networks...")
+
 networks = {
     "OpenFlights": load_openflights(),
     "CAIDA AS": load_caida(),
     "Human GRN": load_gene_network()
 }
+
+print("All networks loaded successfully!")
 
 
 # 8. Run robustness analysis
@@ -293,11 +372,15 @@ results_df = pd.DataFrame(all_results)
 
 results_df.to_csv(
     RESULTS_DIR / "robustness_comparison.csv",
-    index=False
+    index=False,
+    encoding="utf-8-sig"
 )
 
 print("\n===== ROBUSTNESS ANALYSIS COMPLETED =====")
+
 print(results_df.head(10))
+
+print("\nTotal number of result rows:", len(results_df))
 
 print("\nResults saved:")
 print("results/robustness_comparison.csv")

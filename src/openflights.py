@@ -1,4 +1,3 @@
-
 import pandas as pd
 import networkx as nx
 import matplotlib.pyplot as plt
@@ -9,7 +8,9 @@ import random
 # 1. Project directory
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 RESULTS_DIR = BASE_DIR / "results"
+
 RESULTS_DIR.mkdir(exist_ok=True)
 
 
@@ -39,6 +40,7 @@ routes = pd.read_csv(
 # 3. Initial data inspection
 
 print("\n--- Տվյալների նախնական ուսումնասիրություն ---")
+
 print("Տվյալների չափը:", routes.shape)
 
 print("\nԱռաջին 5 տողերը:")
@@ -48,6 +50,7 @@ print("\nԲացակայող արժեքներ:")
 print(routes.isnull().sum())
 
 print("Կրկնվող տողեր:", routes.duplicated().sum())
+
 print("Գրառումների ընդհանուր քանակ:", len(routes))
 
 
@@ -57,16 +60,22 @@ edges = routes[
     ["Source airport", "Destination airport"]
 ].copy()
 
+# Remove missing values
+
 edges = edges.replace(r"^\s*$", pd.NA, regex=True)
+
 edges = edges.replace(r"^\\N$", pd.NA, regex=True)
+
 edges = edges.dropna()
 
 # Remove self-loops
+
 edges = edges[
     edges["Source airport"] != edges["Destination airport"]
 ]
 
 print("\n--- Տվյալների մաքրում ---")
+
 print("Վավեր երթուղիների քանակ:", len(edges))
 
 
@@ -79,95 +88,158 @@ G.add_edges_from(
 )
 
 print("\n--- Ցանցի ընդհանուր տեղեկություններ ---")
+
 print("Գագաթների քանակ:", G.number_of_nodes())
+
 print("Կողերի քանակ:", G.number_of_edges())
+
 print("Ուղղորդված է:", G.is_directed())
 
 
 # 6. Find connected components
 
-components = list(nx.connected_components(G))
+components = list(
+    nx.connected_components(G)
+)
 
-largest_component = max(components, key=len)
+largest_component = max(
+    components,
+    key=len
+)
 
 LCC = G.subgraph(largest_component).copy()
 
 print("\n--- Կապակցված բաղադրիչներ ---")
-print("Կապակցված բաղադրիչների քանակ:", len(components))
-print("Ամենամեծ բաղադրիչի գագաթների քանակ:", LCC.number_of_nodes())
-print("Ամենամեծ բաղադրիչի կողերի քանակ:", LCC.number_of_edges())
+
+print(
+    "Կապակցված բաղադրիչների քանակ:",
+    len(components)
+)
+
+print(
+    "Ամենամեծ բաղադրիչի գագաթների քանակ:",
+    LCC.number_of_nodes()
+)
+
+print(
+    "Ամենամեծ բաղադրիչի կողերի քանակ:",
+    LCC.number_of_edges()
+)
 
 
 # 7. Calculate structural metrics
 
 print("\n--- Կառուցվածքային ցուցանիշների հաշվարկ ---")
 
+# Set random seed for reproducibility
+
 rng = random.Random(42)
 
 nodes = list(LCC.nodes())
 
+
 # Average degree
+
 average_degree = (
     sum(dict(LCC.degree()).values()) /
     LCC.number_of_nodes()
 )
 
+
 # Network density
+
 density = nx.density(LCC)
+
 
 # Average clustering coefficient
 # Sample up to 1000 nodes
 
 clustering_sample = rng.sample(
-    nodes, min(1000, len(nodes))
+    nodes,
+    min(1000, len(nodes))
 )
 
 average_clustering = nx.average_clustering(
-    LCC, nodes=clustering_sample
+    LCC,
+    nodes=clustering_sample
 )
 
+
 # Average shortest path length
+# Sampled diameter lower bound
 # Sample up to 50 source nodes
 
 path_sample = rng.sample(
-    nodes, min(50, len(nodes))
+    nodes,
+    min(50, len(nodes))
 )
 
 all_distances = []
 
-for source in path_sample:
-    distances = nx.single_source_shortest_path_length(
-        LCC, source
-    )
-    all_distances.extend(distances.values())
-
-average_path_length = (
-    sum(all_distances) / len(all_distances)
-)
-
-# Sampled diameter lower bound
-
 sampled_diameter = 0
 
 for source in path_sample:
+
     distances = nx.single_source_shortest_path_length(
-        LCC, source
+        LCC,
+        source
     )
+
+    # Exclude distance from a node to itself
+
+    all_distances.extend(
+        distance
+        for target, distance in distances.items()
+        if target != source
+    )
+
+    # Update sampled diameter lower bound
+
     sampled_diameter = max(
         sampled_diameter,
         max(distances.values())
     )
 
-print("Միջին աստիճան:", round(average_degree, 4))
-print("Ցանցի խտություն:", round(density, 6))
-print("Միջին կլաստերացման գործակից:", round(average_clustering, 4))
-print("Միջին ամենակարճ ճանապարհի երկարություն:", round(average_path_length, 4))
-print("Ցանցի տրամագծի ստորին գնահատական:", sampled_diameter)
+
+# Calculate average shortest path length
+
+average_path_length = (
+    sum(all_distances) / len(all_distances)
+)
+
+
+# Print structural metrics
+
+print(
+    "Միջին աստիճան:",
+    round(average_degree, 4)
+)
+
+print(
+    "Ցանցի խտություն:",
+    round(density, 6)
+)
+
+print(
+    "Միջին կլաստերացման գործակից:",
+    round(average_clustering, 4)
+)
+
+print(
+    "Միջին ամենակարճ ճանապարհի երկարություն:",
+    round(average_path_length, 6)
+)
+
+print(
+    "Ցանցի տրամագծի ստորին գնահատական:",
+    sampled_diameter
+)
 
 
 # 8. Save structural metrics
 
 metrics = pd.DataFrame({
+
     "Ցուցանիշ": [
         "Գագաթների ընդհանուր քանակ",
         "Կողերի ընդհանուր քանակ",
@@ -184,7 +256,7 @@ metrics = pd.DataFrame({
     "Արժեք": [
         G.number_of_nodes(),
         G.number_of_edges(),
-        nx.number_connected_components(G),
+        len(components),
         LCC.number_of_nodes(),
         LCC.number_of_edges(),
         average_degree,
@@ -193,6 +265,7 @@ metrics = pd.DataFrame({
         average_path_length,
         sampled_diameter
     ]
+
 })
 
 metrics.to_csv(
@@ -201,7 +274,9 @@ metrics.to_csv(
     encoding="utf-8-sig"
 )
 
-print("\nԿառուցվածքային ցուցանիշները հաջողությամբ պահպանվել են։")
+print(
+    "\nԿառուցվածքային ցուցանիշները հաջողությամբ պահպանվել են։"
+)
 
 
 # 9. Visualize network
@@ -237,6 +312,7 @@ plt.title(
 )
 
 plt.axis("off")
+
 plt.tight_layout()
 
 plt.savefig(
@@ -245,6 +321,8 @@ plt.savefig(
     bbox_inches="tight"
 )
 
-plt.show()
+print(
+    "\nՑանցի գրաֆիկական պատկերը հաջողությամբ պահպանվել է։"
+)
 
-print("\nՑանցի գրաֆիկական պատկերը հաջողությամբ պահպանվել է։")
+plt.show()
